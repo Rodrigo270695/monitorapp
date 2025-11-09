@@ -1,42 +1,102 @@
 {
   "expo": {
-    "name": "monitorapp",
-    "slug": "monitorapp",
-    "version": "1.0.0",
+    "name": "MonitorApp",
+    "slug": "monitorapp-macga",
+    "version": "2.1.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "monitorapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "MonitorApp necesita acceso a tu ubicación para registrar visitas a PDVs y tracking de vendedores.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "MonitorApp necesita acceso continuo a tu ubicación para el seguimiento automático durante la jornada laboral.",
+        "NSCameraUsageDescription": "MonitorApp necesita acceso a la cámara para tomar fotos de evidencia durante las visitas a PDVs.",
+        "NSPhotoLibraryUsageDescription": "MonitorApp necesita acceso a la galería para guardar fotos de evidencia de visitas.",
+        "UIBackgroundModes": [
+          "location",
+          "background-fetch",
+          "background-processing",
+          "location",
+          "background-fetch",
+          "background-processing"
+        ],
+        "NSPhotoLibraryAddUsageDescription": "MonitorApp necesita permisos para guardar fotos de evidencia en tu dispositivo.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.rodrigo95.monitorapp"
     },
     "android": {
+      "package": "com.rodrigo95.monitorapp",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
       [
-        "expo-splash-screen",
+        "expo-location",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "locationAlwaysAndWhenInUsePermission": "MonitorApp utiliza tu ubicación para registrar visitas a PDVs y realizar seguimiento durante la jornada laboral.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MonitorApp necesita acceso a la cámara para tomar fotos de evidencia durante las visitas a PDVs."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "MonitorApp necesita acceso a la galería para guardar fotos de evidencia de visitas.",
+          "savePhotosPermission": "MonitorApp necesita permisos para guardar fotos de evidencia en tu dispositivo."
         }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "b2ceba8e-dbc7-4e47-9763-10692b8318e0"
+      }
     }
   }
 }

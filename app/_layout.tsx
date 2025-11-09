@@ -1,29 +1,67 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { useEffect } from 'react';
+import ErrorBoundary from '../components/ErrorBoundary';
+import { AuthProvider, useAuth } from '../hooks/useAuth';
+import { GpsTrackingProvider } from '../hooks/useGpsTracking';
+import { OfflineProvider } from '../hooks/useOffline';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+// Prevent auto-hide splash screen
+SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+// Componente interno que usa useAuth
+function RootLayoutNav() {
+  const { isAuthenticated, loading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
+  useEffect(() => {
+    if (!loading) {
+      SplashScreen.hideAsync();
+    }
+  }, [loading]);
+
+  useEffect(() => {
+    if (loading) return; // Esperar a que cargue el estado
+
+    const inAuthGroup = segments[0] === '(auth)';
+
+    if (!isAuthenticated && !inAuthGroup) {
+      // Usuario no autenticado → Redirect a login
+      router.replace('/(auth)/login');
+    } else if (isAuthenticated && inAuthGroup) {
+      // Usuario autenticado en login → Redirect a tabs
+      router.replace('/(tabs)');
+    }
+  }, [isAuthenticated, loading, segments]);
+
+  if (loading) {
+    return null; // Mostrar splash mientras carga
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
+    <>
+      <StatusBar style="light" backgroundColor="transparent" translucent />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(tabs)" />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </>
+  );
+}
+
+// Componente principal que provee el AuthProvider
+export default function RootLayout() {
+  return (
+    <ErrorBoundary>
+      <AuthProvider>
+        <OfflineProvider autoSync={true} syncInterval={30000}>
+          <GpsTrackingProvider>
+            <RootLayoutNav />
+          </GpsTrackingProvider>
+        </OfflineProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

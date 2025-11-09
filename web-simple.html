@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorApp - Preview Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            color: #1f2937;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        
+        .input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            background: #f9fafb;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 15px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        
+        .button:hover {
+            background: #2563eb;
+        }
+        
+        .tabs {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .tabs.active {
+            display: block;
+        }
+        
+        .tab-navigation {
+            display: none;
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .tab-navigation.active {
+            display: block;
+        }
+        
+        .tab-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .tab-button:hover {
+            background: #2563eb;
+        }
+        
+        .logout {
+            background: #ef4444;
+            margin-top: 15px;
+        }
+        
+        .logout:hover {
+            background: #dc2626;
+        }
+        
+        .demo-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen" class="container">
+        <h1 class="title">MonitorApp</h1>
+        <p class="subtitle">Sistema de Control de Vendedores</p>
+        
+        <input type="text" id="username" class="input" placeholder="Usuario" value="admin">
+        <input type="password" id="password" class="input" placeholder="Contraseña" value="password123">
+        
+        <button class="button" onclick="login()">Iniciar Sesión</button>
+        
+        <div class="demo-info">
+            <strong>📱 Preview Web de MonitorApp</strong><br>
+            • Usuario: admin<br>
+            • Contraseña: password123<br>
+            • La app móvil real funciona perfecto en Expo Go
+        </div>
+    </div>
+    
+    <!-- Dashboard después del login -->
+    <div id="dashboard" class="container" style="display: none;">
+        <h1 class="title">Dashboard</h1>
+        <p class="subtitle">¡Bienvenido a MonitorApp!</p>
+        
+        <div class="demo-info">
+            <strong>🎉 Login Exitoso</strong><br>
+            • Esta es una preview web simple<br>
+            • La app móvil tiene navegación completa<br>
+            • Conecta con Laravel API en Fase 2
+        </div>
+        
+        <div id="tabNavigation" class="tab-navigation active">
+            <button class="tab-button" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab-button" onclick="showTab('circuits')">Circuitos</button>
+            <button class="tab-button" onclick="showTab('visits')">Visitas</button>
+            <button class="tab-button" onclick="showTab('profile')">Perfil</button>
+        </div>
+        
+        <div id="dashboardTab" class="tabs active">
+            <h3>📊 Dashboard</h3>
+            <p>Estadísticas del día, jornada laboral, etc.</p>
+        </div>
+        
+        <div id="circuitsTab" class="tabs">
+            <h3>🗺️ Circuitos</h3>
+            <p>Lista de circuitos asignados al vendedor.</p>
+        </div>
+        
+        <div id="visitsTab" class="tabs">
+            <h3>📋 Visitas</h3>
+            <p>Historial de visitas PDV realizadas.</p>
+        </div>
+        
+        <div id="profileTab" class="tabs">
+            <h3>👤 Perfil</h3>
+            <p>Datos del usuario: admin</p>
+        </div>
+        
+        <button class="button logout" onclick="logout()">Cerrar Sesión</button>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'password123') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+            } else {
+                alert('Usuario o contraseña incorrectos');
+            }
+        }
+        
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+        }
+        
+        function showTab(tabName) {
+            // Ocultar todas las tabs
+            const tabs = document.querySelectorAll('.tabs');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Mostrar la tab seleccionada
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        // Enter key para login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
